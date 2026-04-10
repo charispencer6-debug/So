@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scary Animated Story</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: black;
+            color: white;
+            text-align: center;
+        }
+        h1 {
+            font-size: 40px;
+            margin-top: 50px;
+        }
+        .story {
+            font-size: 20px;
+            margin: 20px;
+            opacity: 0;
+            transition: opacity 2s;
+        }
+        .animated {
+            opacity: 1;
+        }
+        .ghost {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background-color: white;
+            border-radius: 50%;
+            animation: float 3s infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <h1>Scary Animated Story</h1>
+    <div class="story" id="story">
+        <p>On a dark and stormy night, a haunted house stood in silence...</p>
+    </div>
+    <div class="ghost" id="ghost"></div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const story = document.getElementById('story');
+            story.classList.add('animated');
+
+            const ghost = document.getElementById('ghost');
+            ghost.style.left = Math.random() * window.innerWidth + 'px';
+        });
+    </script>
+</body>
+</html>
